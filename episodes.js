@@ -45,18 +45,6 @@ const NOVELS = {
     ur: "مقصد",
     soon: true,
     episodes: [
-      { title: "Episode 1",  link: "https://drive.google.com/file/d/1bx4zuBng0N1-0Kgtf6HNzt00x6Wq-5lL/view?usp=sharing" },
-      { title: "Episode 2",  link: "https://drive.google.com/file/d/1OEEJRFoJmDVyvtqVFHDKDjZs9TnBan23/view?usp=sharing" },
-      { title: "Episode 3",  link: "https://drive.google.com/file/d/1Yf_c8aWoMLm1pVvbEmqT5jmGsJMyNctC/view?usp=sharing" },
-      { title: "Episode 4",  link: "https://drive.google.com/file/d/1X86PeRNIQAtuKnuCAL43UAa-pipPEoVs/view?usp=sharing" },
-      { title: "Episode 5",  link: "https://drive.google.com/file/d/1pMGpeNNVIUzq3EJyr7nTqzgWWmFjSKSU/view?usp=sharing" },
-      { title: "Episode 6",  link: "https://drive.google.com/file/d/1sx9aydljQDLDxFqvg-YjTDd3z46A-15-/view?usp=sharing" },
-      { title: "Episode 7",  link: "https://drive.google.com/file/d/18p9eopWk5Tr7UYdvEbOlhRxlOmE6dHyk/view?usp=sharing" },
-      { title: "Episode 8",  link: "https://drive.google.com/file/d/1bShtsutpCmdxp9qCGZ7q53PRmSRwgUS3/view?usp=sharing" },
-      { title: "Episode 9",  link: "https://drive.google.com/file/d/1LBqU7Tj4uKaKUPNqRQ6zY1dT3z03nZXC/view?usp=sharing" },
-      { title: "Episode 10", link: "https://drive.google.com/file/d/1EVQJMXBtWCbxBgZZtOSQo__28JnDBrqe/view?usp=sharing" },
-      { title: "Episode 11", link: "https://drive.google.com/file/d/1ahrMJ7skEF37CiAGjkUif5dBGKdsNazE/view?usp=sharing" },
-      { title: "Episode 12", tag: "Last", link: "https://drive.google.com/file/d/1BGp5WJbE3QfWWbc-Vd90MMoDSRAVMOnc/view?usp=sharing" },
       { title: "Full PDF", tag: "Complete", link: "https://drive.google.com/file/d/1pHEkJcDUbv9RuHvgLR-Y1eKcbcimkxdN/view?usp=sharing" },
       // ↓↓ ADD NEW ENTRIES BELOW THIS LINE ↓↓
 
