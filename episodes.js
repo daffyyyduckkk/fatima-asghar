@@ -43,7 +43,7 @@ const NOVELS = {
   maqsad: {
     title: "Maqsad",
     ur: "مقصد",
-    soon: true,
+    soon: false,
     episodes: [
       { title: "Full PDF", tag: "Complete", link: "https://drive.google.com/file/d/1pHEkJcDUbv9RuHvgLR-Y1eKcbcimkxdN/view?usp=sharing" },
       // ↓↓ ADD NEW ENTRIES BELOW THIS LINE ↓↓

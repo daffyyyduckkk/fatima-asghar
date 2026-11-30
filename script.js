@@ -132,13 +132,11 @@ const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 (function () {
   const pop = $('#pop'); if (!pop || !LATEST) return;
   const KEY = 'seenEp3:' + LATEST.id;       // remembers the LINK of the last entry the visitor has seen
-  const OLD = 'seenEp2:' + LATEST.id;       // old versions remembered an episode COUNT
   const get = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
   const set = v => { try { localStorage.setItem(KEY, v) } catch (e) { } };
 
   const seen = get(KEY);
   if (seen === LATEST.link) return;                                  // already saw this one
-  if (seen === null && (+get(OLD) || 0) >= LATEST.count) return;     // saw it under the old system
 
   const pill = pop.querySelector('.pill'); if (pill) pill.textContent = LATEST.pill;
   $('#popT').textContent = LATEST.title + ' \u2014 ' + LATEST.label + ' is out!';
