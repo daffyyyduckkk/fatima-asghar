@@ -95,11 +95,10 @@ nav#nav{position:sticky;top:env(safe-area-inset-top,0);z-index:6;background:rgba
 .center{text-align:center}
 
 /* ===== Novel cards ===== */
-.cv{aspect-ratio:960/1243;overflow:hidden;border-radius:6px;box-shadow:0 12px 30px rgba(74,34,24,.28);background:var(--line);position:relative;transition:transform .4s,box-shadow .4s}
+.cv{aspect-ratio:960/1243;overflow:hidden;border-radius:6px;box-shadow:0 12px 30px rgba(74,34,24,.28);background:var(--line);position:relative}
 .cv img{width:100%;height:100%;object-fit:cover}
 .feat{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:clamp(22px,5vw,52px);align-items:center;background:var(--sand);border-radius:28px;padding:clamp(20px,4vw,40px);margin-bottom:22px;text-decoration:none;color:var(--ink);border:1px solid transparent;transition:border-color .3s,box-shadow .3s}
-.feat:hover{color:var(--ink);border-color:var(--line);box-shadow:0 18px 40px rgba(141,73,58,.12)}
-.feat:hover .cv{transform:translateY(-6px) rotate(-.6deg)}
+.feat:hover{color:var(--ink);border-color:var(--line);box-shadow:0 22px 50px rgba(141,73,58,.14)}
 .feat h3{font-size:clamp(1.7rem,4vw,2.3rem);margin:8px 0 0}
 .feat .ur{font-size:1.5rem;color:var(--accent)}
 .feat .tag{color:var(--soft);font-size:.9rem}
@@ -155,7 +154,7 @@ details[open] summary::after{content:"–"}
 .ft h2{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .ft li a{display:inline-block;padding:5px 0;color:var(--ink);text-decoration:none;font-size:.92rem}
 .ft li a:hover{color:var(--accent);text-decoration:underline}
-.ft li .ur{font-size:1.05rem;color:var(--soft);margin-left:8px}
+.ft li .ur{font-size:1.05rem;color:var(--soft);margin-left:8px;display:inline-block;white-space:nowrap}
 .copy{border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
 
 #top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:7;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--accent);font-size:1.1rem;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
@@ -321,3 +320,55 @@ details[open] summary::after{content:"–"}
 .ab-end .sub{margin-bottom:22px}
 @media (max-width:700px){.ab-themes ul{grid-template-columns:1fr}.ab-themes li{padding:22px 18px}}
 .eps .badge{font-style:normal;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:middle;background:rgba(248,237,227,.6)}
+
+/* ===== Per-novel color themes =====
+   To give a novel its own colors, add the class to its card (<a class="feat theme-rose">)
+   and, for its own page, to <body class="theme-rose">. Everything else keeps the default brown. */
+.theme-rose{--sand:#F3E1DE;--line:#E5C7C4;--accent:#94505F;--ink:#4a2a33;--soft:#7A545D}
+.theme-rose.feat:hover{box-shadow:0 22px 50px rgba(148,80,95,.14)}
+
+/* Novel cards: soft entrance on scroll (classes added by script.js) + soft hover */
+.feat.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform .9s cubic-bezier(.22,.61,.36,1) var(--d,0s),border-color .4s,box-shadow .5s}
+.feat.reveal .cv{opacity:0;transform:scale(.94);filter:blur(6px);transition:opacity 1s ease calc(var(--d,0s) + .15s),transform 1.1s cubic-bezier(.22,.61,.36,1) calc(var(--d,0s) + .15s),filter 1s ease calc(var(--d,0s) + .15s)}
+.feat.reveal .cv ~ div > *{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.36,1)}
+.feat.reveal.in{opacity:1;transform:none}
+.feat.reveal.in .cv{opacity:1;transform:none;filter:none}
+.feat.reveal.in .cv ~ div > *{opacity:1;transform:none}
+.feat.reveal.in .cv ~ div > :nth-child(1){transition-delay:calc(var(--d,0s) + .35s)}
+.feat.reveal.in .cv ~ div > :nth-child(2){transition-delay:calc(var(--d,0s) + .45s)}
+.feat.reveal.in .cv ~ div > :nth-child(3){transition-delay:calc(var(--d,0s) + .55s)}
+.feat.reveal.in .cv ~ div > :nth-child(4){transition-delay:calc(var(--d,0s) + .65s)}
+.feat.reveal.in .cv ~ div > :nth-child(5){transition-delay:calc(var(--d,0s) + .75s)}
+.feat.reveal.in .cv ~ div > :nth-child(6){transition-delay:calc(var(--d,0s) + .85s)}
+/* hover: the cover drifts closer inside its frame, the card glows, the title warms, the arrow slides. No lift or tilt. */
+.feat .cv img{transition:transform 1.2s cubic-bezier(.22,.61,.36,1),filter .8s ease}
+.feat h3{transition:color .5s ease}
+.feat .more{transition:letter-spacing .5s ease,padding-right .5s ease}
+@media (hover:hover){
+  .feat:hover .cv img{transform:scale(1.06);filter:brightness(1.03) saturate(1.04)}
+  .feat:hover h3{color:var(--accent)}
+  .feat:hover .more{letter-spacing:.3em}
+}
+@media (prefers-reduced-motion:reduce){
+  .feat .cv img,.feat h3,.feat .more{transition:none}
+  .feat:hover .cv img{transform:none}
+}
+
+/* Phone-friendly motion (no hover needed): after a card appears, a soft light sweeps across the cover once,
+   the cover floats gently, and a tap gives a soft press. All of it stops for "reduce motion". */
+.feat .cv::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%)}
+.feat.reveal.in .cv::after{animation:cvShine 1.8s ease-in-out calc(var(--d,0s) + .9s) 1 both}
+.feat.reveal.in .cv{animation:cvFloat 7s ease-in-out calc(var(--d,0s) + 2s) infinite}
+@keyframes cvShine{0%{opacity:0;transform:translateX(-120%)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(120%)}}
+@keyframes cvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.feat .more{background:linear-gradient(var(--accent),var(--accent)) left bottom/0 1px no-repeat;border-bottom-color:transparent;transition:background-size .9s ease,letter-spacing .5s ease}
+.feat.reveal.in .more{background-size:100% 1px;transition-delay:calc(var(--d,0s) + 1.1s),0s}
+.feat{-webkit-tap-highlight-color:transparent}
+@media (hover:none){
+  .feat:active{transform:scale(.985);box-shadow:0 14px 34px rgba(141,73,58,.14);transition:transform .2s ease,box-shadow .3s}
+  .feat:active .cv img{transform:scale(1.05)}
+}
+@media (prefers-reduced-motion:reduce){
+  .feat .cv,.feat .cv::after,.feat .more{animation:none!important}
+  .feat .more{background:none;border-bottom-color:var(--accent)}
+}

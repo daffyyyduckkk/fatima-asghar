@@ -47,6 +47,17 @@ const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   }
 })();
 
+/* ---------- Novel cards ease in on scroll (once, staggered) ---------- */
+(function () {
+  const cards = document.querySelectorAll('.feat');
+  if (!cards.length || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  cards.forEach((c, i) => { c.style.setProperty('--d', (i * .18) + 's'); c.classList.add('reveal'); io.observe(c); });
+})();
+
 /* ---------- Sidebar drawer (phones) ---------- */
 (function () {
   const side = $('#side'), veil = $('#veil'), mb = $('#mb');

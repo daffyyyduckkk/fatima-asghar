@@ -49,8 +49,18 @@ const NOVELS = {
       // ↓↓ ADD NEW ENTRIES BELOW THIS LINE ↓↓
 
     ]
+  },
+  safar: {
+    title: "Safar-e-Sakoot",
+    ur: "سفرِ سکوت",
+    soon: true,
+    episodes: [
+      // ↓↓ ADD NEW ENTRIES BELOW THIS LINE ↓↓
+
+    ]
   }
 };
 
-// Which novel the pop-up announces:
+// Which novel the pop-up announces (use the key above: "maqsad" or "safar").
+// When you publish the first episode of the new novel, change this to "safar".
 const FEATURED = "maqsad";
