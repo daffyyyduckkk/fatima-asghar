@@ -1,5 +1,5 @@
 /* =====================================================================
-   EPISODES  —  the ONLY file you need to edit when you publish something new
+   EPISODES - the ONLY file you need to edit when you publish something new
    =====================================================================
 
    HOW TO ADD A NEW EPISODE
