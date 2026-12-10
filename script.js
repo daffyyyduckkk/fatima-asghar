@@ -5,11 +5,12 @@ const LATEST = (() => {
   const list = (n.episodes || []).filter(e => e && e.title && e.link);
   if (!list.length) return null;
   const last = list[list.length - 1];
-  const isEp = /^\s*episode\b/i.test(last.title);
+  const unit = (n.unit || 'Episode');            // "Episode" or "Part" (set per novel in episodes.js)
+  const isEp = new RegExp('^\\s*' + unit + '\\b', 'i').test(last.title);
   return {
     id: FEATURED, title: n.title, ur: n.ur, count: list.length, link: last.link,
     label: last.title + (last.tag ? ' (' + last.tag + ')' : ''),
-    pill: isEp ? 'New episode' : 'New update',
+    pill: isEp ? 'New ' + unit.toLowerCase() : 'New update',
     note: last.note || (isEp ? 'A new chapter has just been published.' : 'A new update has just been published.')
   };
 })();
@@ -38,10 +39,11 @@ const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   // "Coming soon" placeholder: hidden once the story is marked finished
   const finished = list.some(e => /^(last|final|complete[d]?|end)$/i.test((e.tag || '').trim()));
   if (n.soon && !finished) {
-    const nums = list.map(e => /^\s*episode\s+(\d+)/i.exec(e.title)).filter(Boolean).map(m => +m[1]);
+    const unit = n.unit || 'Episode';
+    const nums = list.map(e => new RegExp('^\\s*' + unit + '\\s+(\\d+)', 'i').exec(e.title)).filter(Boolean).map(m => +m[1]);
     const next = (nums.length ? Math.max(...nums) : 0) + 1;
     const li = mk('li'), box = mk('span', 'e soon');
-    const name = mk('span'); name.textContent = 'Episode ' + next;
+    const name = mk('span'); name.textContent = unit + ' ' + next;
     const st = mk('span', 'st'); st.textContent = 'Coming soon';
     box.append(name, st); li.append(box); ol.append(li);
   }

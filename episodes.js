@@ -29,7 +29,7 @@
 
    NOTES
    - Don't forget the comma at the end of each line, and keep the quotes.
-   - Titles starting with "Episode" get the "New episode" pop-up; anything else
+   - Titles starting with the novel's unit ("Episode", or "Part" for Safar-e-Sakoot) get the "New episode"/"New part" pop-up; anything else
      (like "Full PDF") gets a "New update" pop-up.
    - A dashed "Coming soon" placeholder shows after the last entry while
      `soon` is true. It hides itself automatically once an entry is tagged
@@ -53,6 +53,7 @@ const NOVELS = {
   safar: {
     title: "Safar-e-Sakoot",
     ur: "سفرِ سکوت",
+    unit: "Part",          // this novel is published in parts: add entries like { title: "Part 1", link: "https://..." }
     soon: true,
     episodes: [
       // ↓↓ ADD NEW ENTRIES BELOW THIS LINE ↓↓
@@ -62,5 +63,5 @@ const NOVELS = {
 };
 
 // Which novel the pop-up announces (use the key above: "maqsad" or "safar").
-// When you publish the first episode of the new novel, change this to "safar".
+// When you publish the first part of the new novel, change this to "safar".
 const FEATURED = "maqsad";
