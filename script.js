@@ -169,3 +169,8 @@ const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   go.addEventListener('click', close);
   pop.addEventListener('click', e => { if (e.target === pop) close(); });
 })();
+
+/* ---------- Installable app + offline (service worker) ---------- */
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
