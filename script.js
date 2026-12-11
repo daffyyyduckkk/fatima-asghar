@@ -51,13 +51,28 @@ const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
 /* ---------- Novel cards ease in on scroll (once, staggered) ---------- */
 (function () {
-  const cards = document.querySelectorAll('.feat');
-  if (!cards.length || !('IntersectionObserver' in window)) return;
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15 });
-  cards.forEach((c, i) => { c.style.setProperty('--d', (i * .18) + 's'); c.classList.add('reveal'); io.observe(c); });
+  const cards = [...document.querySelectorAll('.feat')];
+  if (!cards.length || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let pending = cards.length;
+  const show = c => { if (!c.classList.contains('in')) { c.classList.add('in'); pending--; } };
+  // a card counts as "in view" as soon as its top edge is on screen (or it is just below the fold on load)
+  const check = (extra) => cards.forEach(c => {
+    if (c.classList.contains('in')) return;
+    if (c.getBoundingClientRect().top < innerHeight * (extra || 1.12)) show(c);
+  });
+  cards.forEach((c, i) => { c.style.setProperty('--d', (i * .18) + 's'); c.classList.add('reveal'); });
+  check();
+  if (!pending) return;
+  // belt and braces: scroll/resize/load checks, plus a safety net so a card can never stay hidden
+  const onMove = () => { check(); if (!pending) { removeEventListener('scroll', onMove); removeEventListener('resize', onMove); } };
+  addEventListener('scroll', onMove, { passive: true });
+  addEventListener('resize', onMove);
+  addEventListener('load', onMove);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: 0 });
+    cards.forEach(c => io.observe(c));
+  }
+  setTimeout(() => check(1.6), 3500);
 })();
 
 /* ---------- Sidebar drawer (phones) ---------- */
@@ -143,7 +158,7 @@ const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
 /* ---------- New-update popup (once per visitor per new last entry) ---------- */
 (function () {
-  const pop = $('#pop'); if (!pop || !LATEST) return;
+  const pop = $('#pop'); if (!pop || !LATEST || document.body.hasAttribute('data-nopop')) return;
   const KEY = 'seenEp3:' + LATEST.id;       // remembers the LINK of the last entry the visitor has seen
   const get = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
   const set = v => { try { localStorage.setItem(KEY, v) } catch (e) { } };
@@ -152,7 +167,7 @@ const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   if (seen === LATEST.link) return;                                  // already saw this one
 
   const pill = pop.querySelector('.pill'); if (pill) pill.textContent = LATEST.pill;
-  $('#popT').textContent = LATEST.title + ' \u2014 ' + LATEST.label + ' is out!';
+  $('#popT').textContent = LATEST.title + ': ' + LATEST.label + ' is out!';
   $('#popU').textContent = LATEST.ur;
   $('#popS').textContent = LATEST.note;
   const go = $('#popGo'); go.href = LATEST.link; go.target = '_blank'; go.rel = 'noopener';
